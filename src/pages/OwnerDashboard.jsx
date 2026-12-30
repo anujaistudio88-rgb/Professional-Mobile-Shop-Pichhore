@@ -1,3 +1,4 @@
+const pickPhoto = (cb) => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files && i.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const s = Math.min(1, 700 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.72)); }; img.src = URL.createObjectURL(f); }; i.click(); };
 import { BannerPreview } from '../components/Banner.jsx';
 import { ChatQaEditor } from '../components/ChatQaEditor.jsx';
 import { OWNER_PHOTOS, OwnerPhoto } from '../components/OwnerPhoto.jsx';
@@ -729,6 +730,7 @@ export function OwnerDashboard({ state, showToast, reload }) {
                         {' dikhani hai use sabse pehle chuno.'}
                       </p>
                       <div className="mt-4 grid grid-cols-3 gap-2.5">
+                       <button type="button" onClick={() => pickPhoto((d) => nu(d))} className="rounded-xl border-2 border-dashed border-blue-400 bg-blue-50 px-3 py-4 text-sm font-bold text-blue-700">📷 Gallery se photo</button>
                         {Ul.map(([p, V]) => {
                           let X = h.indexOf(p),
                             J = X >= 0;
