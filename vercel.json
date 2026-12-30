@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:action",
+      "destination": "https://fix-login-fields.netlify.app/api/:action"
+    }
+  ]
+}
