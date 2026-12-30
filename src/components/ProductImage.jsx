@@ -243,7 +243,7 @@ export function PhoneIllustration({ product, large }) {
   );
 }
 export function ProductImage({ product, size }) {
-   if (product.imageKey?.startsWith('data:[STRIPPED])) {
+   if (product.imageKey?.startsWith('data:image')) {
     const cls = size === 'card' ? 'h-[130px] w-full' : size === 'large' ? 'h-[252px] w-[190px] rounded-[22px]' : 'h-[104px] w-[72px] rounded-[12px]';
     return (
       <div className={`grid ${cls} shrink-0 place-items-center overflow-hidden bg-white`}>
