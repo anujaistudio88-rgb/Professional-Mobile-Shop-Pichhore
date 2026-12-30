@@ -92,11 +92,11 @@ export async function saveSettings(input: Input) {
       about: text(input, 'about', 1000),
       location: text(input, 'location', 300),
       phone: phone(input, 'phone'),
-      logoKey: text(input, 'logoKey', 40, { required: true }),
+      logoKey: text(input, 'logoKey', 300000, { required: true }),
       logoSize: integer(input, 'logoSize', 10, 200),
       logoOffsetX: integer(input, 'logoOffsetX', -200, 200),
       logoOffsetY: integer(input, 'logoOffsetY', -200, 200),
-      ownerPhotoKey: text(input, 'ownerPhotoKey', 40, { required: true }),
+      ownerPhotoKey: text(input, 'ownerPhotoKey', 300000, { required: true }),
       instagramUrl: link(input, 'instagramUrl'),
       youtubeUrl: link(input, 'youtubeUrl'),
     })
@@ -115,11 +115,11 @@ export async function saveProduct(input: Input) {
     storage: text(input, 'storage', 60),
     battery: text(input, 'battery', 60),
     badge: text(input, 'badge', 30),
-    imageKey: text(input, 'imageKey', 40, { required: true }),
+    imageKey: text(input, 'imageKey', 300000, { required: true }),
     details: text(input, 'details', 5000),
     videoUrl: link(input, 'videoUrl'),
-    galleryKeys: list(input, 'galleryKeys', 20, listText('galleryKeys', 40)),
-    reviewPhotoKeys: list(input, 'reviewPhotoKeys', 20, listText('reviewPhotoKeys', 40)),
+    galleryKeys: list(input, 'galleryKeys', 20, listText('galleryKeys', 300000)),
+    reviewPhotoKeys: list(input, 'reviewPhotoKeys', 20, listText('reviewPhotoKeys', 300000)),
     reviewVideoUrls: list(input, 'reviewVideoUrls', 20, listLink('reviewVideoUrls')),
     specs: list(input, 'specs', 30, (item) => ({
       label: text(item as Input, 'label', 60, { required: true }),
@@ -141,7 +141,7 @@ export async function saveBanner(input: Input) {
     title: text(input, 'title', 120, { required: true }),
     subtitle: text(input, 'subtitle', 200),
     tag: text(input, 'tag', 40),
-    imageKey: text(input, 'imageKey', 40, { required: true }),
+    imageKey: text(input, 'imageKey', 300000, { required: true }),
   };
   await db
     .insert(banners)
