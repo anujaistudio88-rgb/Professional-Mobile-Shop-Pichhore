@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+}
+
+:root {
+  /* "only light" zaroori hai: phone/app ka forced dark mode safed page ko
+     zabardasti kaala kar deta tha, isliye Dark Mode OFF karne par bhi
+     screen kaali hi rehti thi. Isse browser ko pata chalta hai ki page
+     ke rang hum khud sambhalte hain, wo zabardasti kaala na kare. */
+  color-scheme: only light;
+  --blue: #0b5cff;
+  --blue-dark: #073a9e;
+  --navy: #0a1f44;
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e6ebf2;
+  --surface: #ffffff;
+  --soft: #f4f8ff;
+  --green: #0a9d58;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #ffffff;
+  color-scheme: only light;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+
+  60% {
+    transform: scale(1.03);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop {
+  animation: pop 0.35s ease;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-in {
+  animation: toastIn 0.25s ease;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+/* Dark Mode — header wale chaand/suraj button se on/off hota hai.
+   Sirf rang badalte hain, design aur sab feature waise ke waise rehte hain.
+   Dobara click karte hi ye class hat jati hai aur website wapas simple white. */
+
+.dark-mode {
+  color-scheme: only dark;
+  --blue: #2f7bff;
+  --blue-dark: #93c5fd;
+  --navy: #eaf0ff;
+  --ink: #e5e7eb;
+  --muted: #a7b3c7;
+  --line: #2b3a52;
+  --surface: #0b1220;
+  --soft: #16233a;
+  --green: #22b573;
+  color: var(--ink);
+}
+
+.dark-mode .bg-white {
+  background-color: #111c30;
+}
+
+.dark-mode .bg-white\/95 {
+  background-color: rgb(13 22 40 / 0.96);
+}
+
+.dark-mode .bg-white\/90 {
+  background-color: rgb(17 28 48 / 0.92);
+}
+
+.dark-mode .bg-white\/70 {
+  background-color: rgb(17 28 48 / 0.75);
+}
+
+.dark-mode .bg-rose-50 {
+  background-color: #2a1a26;
+}
+
+.dark-mode .bg-rose-50\/80 {
+  background-color: rgb(42 26 38 / 0.85);
+}
+
+.dark-mode .bg-blue-50 {
+  background-color: #15263f;
+}
+
+.dark-mode .bg-blue-50\/70 {
+  background-color: rgb(21 38 63 / 0.8);
+}
+
+.dark-mode .bg-blue-50\/60 {
+  background-color: rgb(21 38 63 / 0.7);
+}
+
+.dark-mode .bg-blue-50\/50 {
+  background-color: rgb(21 38 63 / 0.6);
+}
+
+.dark-mode .bg-blue-50\/40 {
+  background-color: rgb(21 38 63 / 0.5);
+}
+
+.dark-mode .bg-green-50 {
+  background-color: #0e2a1e;
+}
+
+.dark-mode .bg-green-50\/70 {
+  background-color: rgb(14 42 30 / 0.8);
+}
+
+.dark-mode .bg-green-100 {
+  background-color: #14532d;
+}
+
+.dark-mode .bg-red-50 {
+  background-color: #33161c;
+}
+
+.dark-mode .bg-red-100 {
+  background-color: #4c1d24;
+}
+
+.dark-mode .bg-violet-50\/60 {
+  background-color: rgb(46 16 101 / 0.45);
+}
+
+.dark-mode .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+.dark-mode .bg-blue-100\/60 {
+  background-color: rgb(59 130 246 / 0.12);
+}
+
+.dark-mode .bg-\[var\(--navy\)\] {
+  background-color: #1d4ed8;
+}
+
+.dark-mode .text-black {
+  color: #f8fafc;
+}
+
+.dark-mode .bg-\[\#ffc915\] {
+  color: #000;
+}
+
+.dark-mode .text-\[\#1428a0\] {
+  color: #93b4ff;
+}
+
+.dark-mode .text-\[\#415fff\] {
+  color: #8aa2ff;
+}
+
+.dark-mode .text-\[\#046a38\] {
+  color: #4ade80;
+}
+
+.dark-mode .text-\[\#6b5d5d\] {
+  color: #b6a9a9;
+}
+
+.dark-mode .text-\[\#8a7f7f\] {
+  color: #b3a6a6;
+}
+
+.dark-mode .text-red-600 {
+  color: #f87171;
+}
+
+.dark-mode .text-red-700 {
+  color: #fca5a5;
+}
+
+.dark-mode .text-green-600 {
+  color: #4ade80;
+}
+
+.dark-mode .text-green-700 {
+  color: #4ade80;
+}
+
+.dark-mode .text-violet-600 {
+  color: #c4b5fd;
+}
+
+.dark-mode .text-violet-700 {
+  color: #c4b5fd;
+}
+
+.dark-mode .border-rose-100 {
+  border-color: #3d2430;
+}
+
+.dark-mode .border-blue-100 {
+  border-color: #22385c;
+}
+
+.dark-mode .border-green-100 {
+  border-color: #1c4630;
+}
+
+.dark-mode .border-red-100 {
+  border-color: #4a222a;
+}
+
+.dark-mode .border-blue-200 {
+  border-color: #2b4a7a;
+}
+
+.dark-mode .border-violet-300 {
+  border-color: #6d28d9;
+}
+
+.dark-mode .border-black {
+  border-color: #e5e7eb;
+}
+
+.dark-mode .border-blue-100\/80 {
+  border-color: rgb(59 130 246 / 0.18);
+}
+
+.dark-mode .ring-red-100 {
+  --tw-ring-color: #4a222a;
+}
+
+.dark-mode .ring-blue-100 {
+  --tw-ring-color: #22385c;
+}
+
+.dark-mode .active\:bg-rose-50:active {
+  background-color: #2a1a26;
+}
+
+.dark-mode .active\:bg-blue-50\/60:active {
+  background-color: rgb(21 38 63 / 0.7);
+}
+
+.dark-mode .from-blue-50 {
+  --tw-gradient-from: #13223d var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(19 34 61 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.dark-mode .from-white {
+  --tw-gradient-from: #111f38 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(17 31 56 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.dark-mode .via-white {
+  --tw-gradient-to: rgb(15 28 51 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops:
+    var(--tw-gradient-from), #0f1c33 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.dark-mode .to-white {
+  --tw-gradient-to: #0b1526 var(--tw-gradient-to-position);
+}
+
+.dark-mode .to-blue-50 {
+  --tw-gradient-to: #0e1a30 var(--tw-gradient-to-position);
+}
+
+.dark-mode .to-blue-100 {
+  --tw-gradient-to: #12233f var(--tw-gradient-to-position);
+}
+
+/* Phone ki photo safed background wali hai — dark me multiply se kaali pad jati,
+   isliye dark me photo apne safed dabbe ke saath saaf dikhegi */
+
+.dark-mode .mix-blend-multiply {
+  mix-blend-mode: normal;
+  background-color: #fff;
+  border-radius: 10px;
+}
