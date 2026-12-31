@@ -731,7 +731,7 @@ export function OwnerDashboard({ state, showToast, reload }) {
                         {' dikhani hai use sabse pehle chuno.'}
                       </p>
                       <div className="mt-4 grid grid-cols-3 gap-2.5">
-                       <button type="button" onClick={() => pickPhoto((d) => nu(d))} className="rounded-xl border-2 border-dashed border-blue-400 bg-blue-50 px-3 py-4 text-sm font-bold text-blue-700">📷 Gallery se photo</button>
+                       <button type="button" onClick={() => pickPhotos((d) => nu(d))} className="rounded-xl border-2 border-dashed border-blue-400 bg-blue-50 px-3 py-4 text-sm font-bold text-blue-700">📷 Gallery se photo</button>
                         {Ul.map(([p, V]) => {
                           let X = h.indexOf(p),
                             J = X >= 0;
