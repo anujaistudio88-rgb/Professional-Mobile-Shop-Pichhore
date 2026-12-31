@@ -9,7 +9,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@netlify/database": "^2.0.6",
+    "@neondatabase/serverless": "^1.0.2",
     "@netlify/functions": "^7.1.1",
     "drizzle-orm": "^1.0.0-beta.22",
     "lucide-react": "^0.475.0",
