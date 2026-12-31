@@ -1,4 +1,4 @@
-const pickPhotos=(cb)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.onchange=()=>{[...i.files].slice(0,4).forEach(f=>{const img=new Image();img.onload=()=>{const s=Math.min(1,500/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.6));};img.src=URL.createObjectURL(f);});};i.click();};
+const pickPhotos=(cb,cam)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;if(cam)i.capture='environment';i.onchange=()=>{[...i.files].slice(0,4).forEach(f=>{const img=new Image();img.onload=()=>{const s=Math.min(1,500/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.6));};img.src=URL.createObjectURL(f);});};i.click();};
 const pickPhoto = (cb) => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files && i.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const s = Math.min(1, 700 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.72)); }; img.src = URL.createObjectURL(f); }; i.click(); };
 import { BannerPreview } from '../components/Banner.jsx';
 import { ChatQaEditor } from '../components/ChatQaEditor.jsx';
@@ -1000,6 +1000,7 @@ export function OwnerDashboard({ state, showToast, reload }) {
                         {' wali No.1 photo upar wale '}
                         {yn}
                         {' se hi rahegi, yahan se nahi badlegi.'}
+                      <div className="mt-3 grid grid-cols-2 gap-2"><button type="button" onClick={()=>pickPhotos(d=>Ri(d))} className="rounded-xl bg-blue-600 px-3 py-3 text-sm font-bold text-white">🖼️ Gallery se photo</button><button type="button" onClick={()=>pickPhotos(d=>Ri(d),1)} className="rounded-xl bg-green-600 px-3 py-3 text-sm font-bold text-white">📷 Camera se photo</button></div>
                       </p>
                       <div className="mt-4 grid grid-cols-3 gap-2.5">
                         {PHOTO_OPTIONS.map(([p, V]) => {
