@@ -1,5 +1,12 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
-import type { Context } from '@netlify/functions';
+export type Context = {
+  ip: string;
+  cookies: {
+    get: (name: string) => string | undefined;
+    set: (cookie: any) => void;
+    delete: (cookie: any) => void;
+  };
+};
 import { and, eq, gt, lt, ne } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { ownerAccount, ownerSessions } from '../db/schema.js';
