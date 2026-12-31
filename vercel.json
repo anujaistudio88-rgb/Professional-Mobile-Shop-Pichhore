@@ -1,1 +1,7 @@
-{}
+{
+  "functions": {
+    "api/[action].ts": {
+      "includeFiles": "{netlify,server,db}/**"
+    }
+  }
+}
